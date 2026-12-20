@@ -75,6 +75,24 @@ export function Wordmark({ className }: { className?: string | undefined }) {
   );
 }
 
+/**
+ * Mention « Bêta », posée à côté du nom tant que l'application n'a pas de
+ * version stable : à retirer ici le jour de la 1.0.
+ */
+export function BetaBadge({ className }: { className?: string | undefined }) {
+  return (
+    <span
+      title="Version bêta : l'application peut encore évoluer et comporter des défauts."
+      className={cn(
+        "rounded-full bg-primary/12 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none tracking-wider text-primary",
+        className,
+      )}
+    >
+      Bêta
+    </span>
+  );
+}
+
 /** Verrouillage symbole + nom. C'est ce qu'on pose dans l'app. */
 export function Logo({
   size = "md",
@@ -89,6 +107,7 @@ export function Logo({
     <span className={cn("flex items-center gap-2.5", className)}>
       <LogoTile size={size} />
       <Wordmark className={wordmarkClassName} />
+      <BetaBadge />
     </span>
   );
 }

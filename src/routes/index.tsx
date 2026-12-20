@@ -26,7 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 
-import { ARCS_LOGO, LogoTile, Wordmark } from "@/components/brand";
+import { ARCS_LOGO, BetaBadge, LogoTile, Wordmark } from "@/components/brand";
 import { prefersReducedMotion, useIsomorphicLayoutEffect } from "@/lib/motion";
 
 export const Route = createFileRoute("/")({
@@ -605,6 +605,7 @@ function Landing() {
               </svg>
             </span>
             <Wordmark />
+            <BetaBadge />
           </Link>
           <div className="flex items-center gap-2">
             <Link

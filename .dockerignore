@@ -4,7 +4,6 @@ node_modules
 .tanstack
 dist
 data
-video
 docs
 .env
 .env.*

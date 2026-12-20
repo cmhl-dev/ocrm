@@ -2,13 +2,14 @@
 
 <img src="public/favicon.svg" alt="" width="84" height="84">
 
-# OCRM
+# OCRM <sup>bêta</sup>
 
 **Le mini-CRM auto-hébergé des indépendants et des petites équipes.**
 
 Contacts, agenda, tâches, projets, plan de charge et finances au même endroit.<br>
 Un seul processus Node.js, un seul fichier SQLite : vos données restent chez vous.
 
+[![Statut : bêta](https://img.shields.io/badge/statut-b%C3%AAta-f59e0b)](#-ocrm-est-en-bêta)
 [![CI](https://github.com/cmhl-dev/ocrm/actions/workflows/ci.yml/badge.svg)](https://github.com/cmhl-dev/ocrm/actions/workflows/ci.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-7c5cf6)](LICENSE)
 [![Node.js 22.13+](https://img.shields.io/badge/node-%E2%89%A5%2022.13-3f8f3f?logo=nodedotjs&logoColor=white)](https://nodejs.org)
@@ -29,6 +30,11 @@ Un seul processus Node.js, un seul fichier SQLite : vos données restent chez vo
 <sub>Captures prises dans le mode démo, avec des données fictives.</sub>
 
 </div>
+
+> [!NOTE]
+> **OCRM est en bêta** (version 1.0.0-beta.1) : les fonctions principales sont en place et testées,
+> mais l'application peut encore évoluer et comporter des défauts.
+> [Ce que cela implique](#-ocrm-est-en-bêta).
 
 ## 🎬 OCRM en 30 secondes
 
@@ -435,6 +441,15 @@ Les pages mentions légales, confidentialité, CGU et sous-traitance sont alimen
 ouverture au public. Tant que des champs restent `[à compléter]`, ces pages l'affichent en tête.
 Avec l'image Docker, ce fichier est figé à la construction : modifiez-le, puis reconstruisez l'image
 (`docker compose up -d --build`).
+
+## 🧪 OCRM est en bêta
+
+- **Sauvegardez** le dossier `data/` avant chaque mise à jour (voir
+  [Sauvegarde et restauration](#sauvegarde-et-restauration)) : les mises à jour conservent vos
+  données, mais une bêta n'offre pas encore toutes les garanties d'une version stable.
+- **Les écrans, les options et les outils MCP peuvent encore changer** d'une version à l'autre.
+- **Signalez ce qui ne va pas** dans les [tickets](https://github.com/cmhl-dev/ocrm/issues) :
+  c'est ce qui fera sortir la version 1.0.
 
 ## 📄 Licence
 
