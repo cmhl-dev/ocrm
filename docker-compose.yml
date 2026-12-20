@@ -1,0 +1,55 @@
+# Lancement :
+#   docker compose up -d                    → http://localhost:3000, depuis le serveur seulement
+#   docker compose --profile https up -d    → https://$DOMAIN (certificat automatique via Caddy)
+#
+# Les données vivent dans ./data (fichier SQLite) : c'est ce dossier qu'il faut sauvegarder.
+
+services:
+  crm:
+    build: .
+    image: ocrm:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /app/data/crm.sqlite
+      HOST: 0.0.0.0
+      PORT: "3000"
+      # Fuseau qui définit « aujourd'hui », « en retard »… côté serveur.
+      TZ: ${TZ:-Europe/Paris}
+      # Mettre à true seulement derrière un reverse proxy (profil https) :
+      # l'adresse du client est alors lue dans X-Forwarded-For.
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    ports:
+      # Sur le serveur lui-même seulement : de l'extérieur, on passe par Caddy
+      # (profil https), qui chiffre. Publié sur toutes les adresses, ce port
+      # contournerait Caddy — et le pare-feu, que Docker court-circuite.
+      # Réseau local de confiance, sans HTTPS : CRM_BIND=0.0.0.0 dans .env.
+      - "${CRM_BIND:-127.0.0.1}:${CRM_PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+
+  # Reverse proxy HTTPS optionnel (Let's Encrypt automatique).
+  # Prérequis : un nom de domaine (DOMAIN dans .env) pointant vers le VPS,
+  # et les ports 80/443 ouverts.
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - crm
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

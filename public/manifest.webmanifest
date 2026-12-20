@@ -1,0 +1,25 @@
+{
+  "name": "OCRM — pilotage des indépendants",
+  "short_name": "OCRM",
+  "description": "Agenda, contacts, tâches et finances réunis dans un espace unique pour freelances et auto-entrepreneurs.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/tableau-de-bord",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0b12",
+  "theme_color": "#0d0b12",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

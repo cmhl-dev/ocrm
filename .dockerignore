@@ -1,0 +1,14 @@
+node_modules
+.output
+.nitro
+.tanstack
+dist
+data
+video
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+*.log

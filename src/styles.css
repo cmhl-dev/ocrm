@@ -1,0 +1,423 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ * OCRM — système de design
+ * ─────────────────────────────────────────────────────────────
+ *
+ * Marque : OCRM. « Voyez clair dans votre activité. »
+ * Direction : fintech sombre. Le mode sombre est le mode principal.
+ *
+ * Couleurs de marque
+ *   Encre    fond quasi noir, très légère dominante froide
+ *   Ardoise  surfaces, séparées par la valeur et non par une bordure
+ *   Indigo   accent signature
+ *   Azur     fin du dégradé — la trajectoire qui s'éclaire vers le cap
+ *   Terre    secondaire chaud, à doser (états vides, une catégorie)
+ *
+ * Typographie
+ *   Sora     titres, chiffres clés — géométrique, caractère affirmé
+ *   Inter    interface — lisibilité maximale en petit corps
+ *
+ * Toutes les couleurs sont en oklch.
+ * Ajouter une couleur : la définir dans :root ET dans .dark,
+ * puis l'enregistrer dans @theme inline en --color-<nom>.
+ */
+
+@theme inline {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
+  --color-terre: var(--terre);
+  --color-graph-rdv: var(--graph-rdv);
+  --color-graph-tache: var(--graph-tache);
+  --color-graph-positif: var(--graph-positif);
+  --color-graph-negatif: var(--graph-negatif);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-aurora-1: var(--aurora-1);
+  --color-aurora-2: var(--aurora-2);
+  --color-aurora-3: var(--aurora-3);
+}
+
+/* ── Mode clair ─────────────────────────────────────────────── */
+:root {
+  --radius: 1.25rem;
+  --background: oklch(0.985 0.004 285);
+  --foreground: oklch(0.17 0.022 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.022 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.022 285);
+  --primary: oklch(0.52 0.255 288);
+  --primary-foreground: oklch(0.99 0.002 285);
+  --accent-from: oklch(0.53 0.26 289);
+  --accent-to: oklch(0.62 0.19 268);
+  --aurora-1: oklch(0.62 0.24 292);
+  --aurora-2: oklch(0.68 0.17 262);
+  --aurora-3: oklch(0.78 0.11 210);
+  --terre: oklch(0.62 0.12 62);
+  /* Séries de graphique — pas de simples alias de la palette d'interface :
+     ces valeurs sont calées dans la bande de luminosité du mode et validées
+     pour les daltonismes (ΔE protan 32,7 · tritan 21,9 sur fond blanc). */
+  --graph-rdv: oklch(0.53 0.235 288);
+  --graph-tache: oklch(0.6 0.13 64);
+  /* Paire divergente de trésorerie. Le vert/rouge attendu échoue le contrôle
+     daltonisme (ΔE 4,7 en deutéranopie) ; ce bleu/ocre tient à ΔE 23,6.
+     Le signe du montant reste porté par la position au-dessus ou en dessous
+     de la ligne de zéro, jamais par la seule couleur. */
+  --graph-positif: oklch(0.54 0.16 235);
+  --graph-negatif: oklch(0.6 0.13 64);
+  --secondary: oklch(0.955 0.005 282);
+  --secondary-foreground: oklch(0.25 0.015 282);
+  --muted: oklch(0.955 0.005 282);
+  --muted-foreground: oklch(0.495 0.013 282);
+  --accent: oklch(0.95 0.014 288);
+  --accent-foreground: oklch(0.3 0.05 288);
+  --destructive: oklch(0.55 0.2 20);
+  --destructive-foreground: oklch(0.99 0.002 282);
+  --success: oklch(0.56 0.13 158);
+  --success-foreground: oklch(0.99 0.002 282);
+  --warning: oklch(0.66 0.14 72);
+  --warning-foreground: oklch(0.22 0.02 72);
+  --border: oklch(0.9 0.008 285);
+  --input: oklch(0.965 0.005 285);
+  --ring: oklch(0.52 0.255 288);
+  --chart-1: oklch(0.55 0.235 292);
+  --chart-2: oklch(0.56 0.165 235);
+  --chart-3: oklch(0.54 0.13 160);
+  --chart-4: oklch(0.63 0.13 68);
+  --chart-5: oklch(0.58 0.19 350);
+  --sidebar: oklch(0.975 0.004 282);
+  --sidebar-foreground: oklch(0.25 0.012 282);
+  --sidebar-primary: oklch(0.53 0.235 288);
+  --sidebar-primary-foreground: oklch(0.99 0.002 282);
+  --sidebar-accent: oklch(0.94 0.011 288);
+  --sidebar-accent-foreground: oklch(0.28 0.04 288);
+  --sidebar-border: oklch(0.92 0.005 282);
+  --sidebar-ring: oklch(0.53 0.235 288);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.02 285 / 0.05), 0 10px 30px oklch(0.2 0.02 285 / 0.07);
+  --shadow-lift: 0 2px 6px oklch(0.2 0.02 285 / 0.08), 0 20px 50px oklch(0.2 0.02 285 / 0.12);
+  --shadow-glow: 0 8px 28px -8px oklch(0.53 0.26 289 / 0.5);
+}
+
+/* ── Mode sombre — mode principal de la marque ──────────────── */
+.dark {
+  /* Bleu nuit très profond, légèrement violacé — la base de la marque. */
+  --background: oklch(0.145 0.028 283);
+  --foreground: oklch(0.972 0.004 285);
+  --card: oklch(0.196 0.03 283);
+  --card-foreground: oklch(0.972 0.004 285);
+  --popover: oklch(0.215 0.032 283);
+  --popover-foreground: oklch(0.972 0.004 285);
+  --primary: oklch(0.58 0.26 288);
+  --primary-foreground: oklch(0.99 0.002 285);
+  --accent-from: oklch(0.58 0.26 289);
+  --accent-to: oklch(0.66 0.19 266);
+  --aurora-1: oklch(0.58 0.26 292);
+  --aurora-2: oklch(0.62 0.2 262);
+  --aurora-3: oklch(0.72 0.13 212);
+  --terre: oklch(0.78 0.115 68);
+  /* ΔE protan 32,4 · tritan 19,0 sur la surface sombre. */
+  --graph-rdv: oklch(0.62 0.225 288);
+  --graph-tache: oklch(0.64 0.13 68);
+  /* ΔE 24,2 en protanopie, 24,8 en tritanopie sur la surface sombre. */
+  --graph-positif: oklch(0.65 0.155 230);
+  --graph-negatif: oklch(0.64 0.13 68);
+  --secondary: oklch(0.25 0.032 283);
+  --secondary-foreground: oklch(0.95 0.004 285);
+  --muted: oklch(0.245 0.03 283);
+  --muted-foreground: oklch(0.735 0.018 283);
+  --accent: oklch(0.28 0.045 288);
+  --accent-foreground: oklch(0.95 0.012 288);
+  --destructive: oklch(0.685 0.19 18);
+  --destructive-foreground: oklch(0.15 0.01 282);
+  --success: oklch(0.76 0.155 158);
+  --success-foreground: oklch(0.15 0.01 282);
+  --warning: oklch(0.82 0.145 78);
+  --warning-foreground: oklch(0.16 0.01 282);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(0.26 0.032 283);
+  --ring: oklch(0.66 0.22 289);
+  --chart-1: oklch(0.71 0.175 292);
+  --chart-2: oklch(0.75 0.14 235);
+  --chart-3: oklch(0.78 0.15 160);
+  --chart-4: oklch(0.81 0.13 70);
+  --chart-5: oklch(0.75 0.17 350);
+  --sidebar: oklch(0.168 0.028 283);
+  --sidebar-foreground: oklch(0.93 0.004 285);
+  --sidebar-primary: oklch(0.58 0.26 288);
+  --sidebar-primary-foreground: oklch(0.99 0.002 285);
+  --sidebar-accent: oklch(0.245 0.032 283);
+  --sidebar-accent-foreground: oklch(0.96 0.004 285);
+  --sidebar-border: oklch(1 0 0 / 5%);
+  --sidebar-ring: oklch(0.66 0.2 289);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.4), 0 10px 30px oklch(0 0 0 / 0.35);
+  --shadow-lift: 0 2px 8px oklch(0 0 0 / 0.45), 0 24px 60px oklch(0 0 0 / 0.5);
+  --shadow-glow: 0 18px 45px -12px oklch(0.58 0.26 292 / 0.6);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* cv11 : le « a » et le « g » à étage, plus lisibles en petit corps */
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Un mot très long (adresse web, référence) passe à la ligne au lieu de
+       déborder de sa carte. */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Surface : carte sombre sans bordure, la séparation vient de la valeur */
+@utility card-soft {
+  background-color: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+}
+
+/* Filet lumineux d'un pixel : la carte se détache sans bordure franche. */
+.dark :is(.card-soft, .surface-lift) {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.05),
+    0 0 0 1px oklch(1 0 0 / 0.05),
+    var(--shadow-soft);
+}
+
+/* Titre d'accroche : très grand, graisse légère, comme les héros fintech. */
+@utility hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@utility surface-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Dégradé de marque : indigo -> azur */
+@utility gradient-accent {
+  background-image: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+}
+
+@utility glow-accent {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Le dégradé appliqué au texte */
+@utility text-gradient {
+  background-image: linear-gradient(120deg, var(--accent-from), var(--accent-to));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Halo d'ambiance posé derrière les héros et les pages d'authentification */
+@utility aurora {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--aurora-1) 70%, transparent),
+    transparent 70%
+  );
+  filter: blur(120px);
+}
+
+/* Nappe lumineuse violet → bleu → cyan posée en bas d'un écran. */
+@utility aurora-field {
+  pointer-events: none;
+  position: absolute;
+  background-image:
+    radial-gradient(
+      60% 70% at 20% 100%,
+      color-mix(in oklab, var(--aurora-2) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      55% 65% at 55% 105%,
+      color-mix(in oklab, var(--aurora-3) 45%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      65% 75% at 85% 100%,
+      color-mix(in oklab, var(--aurora-1) 55%, transparent),
+      transparent 70%
+    );
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+/* Squelette de chargement : un reflet traverse la surface, plutôt qu'un
+   clignotement d'opacité qui « bat » et fatigue l'œil. */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--aurora-1) 22%, transparent),
+      transparent
+    );
+    animation: ocrm-reflet 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes ocrm-reflet {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+/* Grand chiffre clé */
+@utility stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 9vw, 2.75rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@utility stat-value-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 13vw, 4rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Petit libellé gris en majuscules discrètes */
+@utility stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Ligne façon relevé d'opérations */
+@utility row-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-muted) 65%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.99);
+    background-color: color-mix(in oklab, var(--color-muted) 90%, transparent);
+  }
+}
+
+/* Pastille d'icône ronde colorée */
+@utility avatar-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}

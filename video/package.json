@@ -1,0 +1,27 @@
+{
+  "name": "ocrm-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vidéo de présentation d'OCRM en motion design, rendue avec Remotion.",
+  "scripts": {
+    "dev": "remotion studio",
+    "captures": "node scripts/captures-bureau.mjs",
+    "musique": "node scripts/musique.mjs",
+    "build": "remotion render Presentation out/ocrm-presentation.mp4",
+    "still": "remotion still Presentation out/apercu.png --frame=400"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.504",
+    "@remotion/google-fonts": "^4.0.504",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "^4.0.504"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "puppeteer-core": "^25.4.0",
+    "typescript": "5.9.3"
+  },
+  "main": "src/index.ts"
+}
