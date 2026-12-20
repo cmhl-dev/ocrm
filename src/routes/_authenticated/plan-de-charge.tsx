@@ -285,7 +285,7 @@ function PlanDeChargePage() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="card-soft p-4">
           <p className="stat-value">{heures(total.libre)}</p>
           <p className="stat-label mt-1">Disponible sur {HORIZON} semaines</p>

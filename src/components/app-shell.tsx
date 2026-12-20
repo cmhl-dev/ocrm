@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="aurora-field pointer-events-none fixed inset-x-0 bottom-0 h-[26rem] opacity-30"
       />
       {demo && (
-        <div className="sticky top-0 z-30 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-terre/15 px-4 py-2 text-center text-xs font-semibold text-terre">
+        <div className="relative z-30 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-terre/15 px-4 py-2 text-center text-xs font-semibold text-terre">
           <span className="inline-flex items-center gap-1.5">
             <FlaskConical className="size-3.5" />
             Mode démonstration — données fictives, rien n'est enregistré

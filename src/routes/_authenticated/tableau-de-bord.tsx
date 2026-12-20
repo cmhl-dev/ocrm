@@ -746,12 +746,12 @@ function Dashboard() {
       <div className="mx-auto max-w-6xl space-y-4">
         <Skeleton className="h-56 rounded-[28px]" />
         <Skeleton className="h-24 rounded-3xl" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-36 rounded-3xl" />
           ))}
         </div>
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Skeleton className="h-80 rounded-3xl lg:col-span-7" />
           <Skeleton className="h-80 rounded-3xl lg:col-span-5" />
         </div>

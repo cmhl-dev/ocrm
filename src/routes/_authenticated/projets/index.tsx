@@ -199,7 +199,7 @@ function ProjetsPage() {
           )}
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {liste.map((p) => {
             const teinte = projectColor(p.color);
             const meta = projectStatusMeta(p.status);

@@ -519,7 +519,7 @@ function AgendaPage() {
         </Select>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="card-soft p-4">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div className="flex w-full min-w-0 items-center gap-1 sm:w-auto">

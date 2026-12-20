@@ -656,7 +656,7 @@ function ContactsPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-32 rounded-xl" />
           ))}
@@ -740,7 +740,7 @@ function ContactsPage() {
           </Table>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((c) => {
             const meta = categoryMeta(c.category);
             const isSel = selected.has(c.id);
@@ -771,15 +771,15 @@ function ContactsPage() {
                         {contactName(c)}
                       </p>
                       {c.job_title ? (
-                        <p className="mt-0.5 inline-flex items-center gap-1 truncate text-xs text-muted-foreground">
-                          <Briefcase className="size-3" />
-                          {c.job_title}
+                        <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                          <Briefcase className="size-3 shrink-0" />
+                          <span className="truncate">{c.job_title}</span>
                         </p>
                       ) : null}
                       {c.company ? (
-                        <p className="mt-0.5 inline-flex items-center gap-1 truncate text-xs text-muted-foreground">
-                          <Building2 className="size-3" />
-                          {c.company}
+                        <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                          <Building2 className="size-3 shrink-0" />
+                          <span className="truncate">{c.company}</span>
                         </p>
                       ) : null}
                     </div>
@@ -789,15 +789,15 @@ function ContactsPage() {
                   </div>
                   <div className="mt-3 space-y-1 text-xs text-muted-foreground">
                     {c.email ? (
-                      <p className="inline-flex items-center gap-1.5 truncate">
-                        <Mail className="size-3" />
-                        {c.email}
+                      <p className="flex items-center gap-1.5">
+                        <Mail className="size-3 shrink-0" />
+                        <span className="truncate">{c.email}</span>
                       </p>
                     ) : null}
                     {c.phone ? (
                       <p className="flex items-center gap-1.5">
-                        <Phone className="size-3" />
-                        {c.phone}
+                        <Phone className="size-3 shrink-0" />
+                        <span className="truncate">{c.phone}</span>
                       </p>
                     ) : null}
                   </div>
