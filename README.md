@@ -38,15 +38,10 @@ Un seul processus Node.js, un seul fichier SQLite : vos données restent chez vo
 
 ## 🎬 OCRM en 30 secondes
 
-<div align="center">
+https://github.com/user-attachments/assets/13567a81-83ba-41f8-af1d-5f0bc38c7cd0
 
-<a href="docs/video/ocrm-presentation.mp4?raw=true">
-  <img src="docs/video/apercu.webp" alt="Aperçu animé de la vidéo de présentation : tableau de bord, agenda, contacts, tâches, plan de charge et finances" width="880">
-</a>
-
-<sub>▶️ <a href="docs/video/ocrm-presentation.mp4?raw=true">Voir la vidéo complète</a> (27 s, avec le son, 4 Mo)</sub>
-
-</div>
+<sub>27 secondes, avec le son : tableau de bord, agenda, contacts, tâches, plan de charge,
+finances et travail en équipe.</sub>
 
 ## 💡 Pourquoi OCRM
 
