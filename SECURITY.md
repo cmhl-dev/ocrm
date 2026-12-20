@@ -19,4 +19,4 @@ Seule la dernière version publiée sur la branche `main` reçoit des correctifs
 - Créez vos comptes, puis passez `SIGNUP_ENABLED=false`.
 - Sauvegardez régulièrement le dossier `data/`.
 
-Les protections en place sont décrites dans la section « Développement » du [README](README.md).
+Les protections en place sont décrites dans la section « Sécurité » du [README](README.md#-sécurité).

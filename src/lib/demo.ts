@@ -655,11 +655,21 @@ function seed(): DemoState {
   const transactions: Transaction[] = [
     // Ancrées sur aujourd'hui : sans elles, le mois en cours serait vide
     // du 1er au 3 du mois, et la carte Trésorerie afficherait 0 €.
-    tx("d-x0a", "Acompte Vélo Cité", 900, "recu", "prestation", 0, "d-c7"),
+    tx("d-x0a", "Acompte Vélo Cité", 900, "recu", "prestation", 0, "d-c7", "Virement", "d-p4"),
     tx("d-x0b", "Hébergement du site", 24, "paye", "abonnement", 0, null, "Carte"),
     tx("d-x0c", "Vente de templates", 140, "recu", "vente", 1, null, "Stripe"),
 
-    tx("d-x1", "Acompte identité visuelle", 1200, "recu", "prestation", 2, "d-c1"),
+    tx(
+      "d-x1",
+      "Acompte identité visuelle",
+      1200,
+      "recu",
+      "prestation",
+      2,
+      "d-c1",
+      "Virement",
+      "d-p1",
+    ),
     tx("d-x2", "Abonnement suite créative", 71.9, "paye", "abonnement", 4, null, "Carte"),
     tx("d-x3", "Solde refonte de site", 2400, "recu", "prestation", 9, "d-c5"),
     tx("d-x4", "Impression des cartes", 189.5, "paye", "fourniture", 12, "d-c3"),
@@ -671,12 +681,22 @@ function seed(): DemoState {
     // Les mois précédents, pour que la courbe de trésorerie ait de la matière.
     // Le mois à −3 est volontairement déficitaire : le graphique doit aussi
     // savoir montrer un solde négatif.
-    tx("d-x9", "Refonte carte — Boulangerie", 1450, "recu", "prestation", 52, "d-c5"),
+    tx(
+      "d-x9",
+      "Refonte carte — Boulangerie",
+      1450,
+      "recu",
+      "prestation",
+      52,
+      "d-c5",
+      "Virement",
+      "d-p5",
+    ),
     tx("d-x10", "Abonnement suite créative", 71.9, "paye", "abonnement", 55, null, "Carte"),
     tx("d-x11", "Papier et façonnage", 310, "paye", "fourniture", 61, "d-c9"),
     tx("d-x12", "Vente de templates", 180, "recu", "vente", 68, null, "Stripe"),
 
-    tx("d-x13", "Acompte étiquettes", 700, "recu", "prestation", 80, "d-c8"),
+    tx("d-x13", "Acompte étiquettes", 700, "recu", "prestation", 80, "d-c8", "Virement", "d-p3"),
     tx("d-x14", "Cotisation URSSAF", 980, "paye", "impot", 84, null),
     tx("d-x15", "Renouvellement licences", 540, "paye", "abonnement", 88, null, "Carte"),
     tx("d-x16", "Location de studio", 620, "paye", "autre", 92, null),
