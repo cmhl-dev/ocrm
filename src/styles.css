@@ -367,6 +367,19 @@
   overflow-wrap: anywhere;
 }
 
+/* Variante qui suit la largeur de sa carte (classe `@container` sur la carte)
+   plutôt que celle de la fenêtre : dans une rangée de cartes étroites, un
+   montant comme « 12 500,00 € » rapetisse au lieu de passer à la ligne. */
+@utility stat-value-carte {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 15cqi, 2.75rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
 @utility stat-value-lg {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 13vw, 4rem);

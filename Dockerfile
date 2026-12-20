@@ -13,7 +13,11 @@ RUN npm run build
 FROM node:22-slim
 WORKDIR /app
 
+# NODE_OPTIONS : `node:sqlite` est encore marqué expérimental ; sans ce réglage,
+# chaque commande d'administration (`docker compose exec … admin.mjs`) afficherait
+# l'avertissement avant sa réponse.
 ENV NODE_ENV=production \
+    NODE_OPTIONS=--disable-warning=ExperimentalWarning \
     HOST=0.0.0.0 \
     PORT=3000 \
     DATABASE_PATH=/app/data/crm.sqlite

@@ -234,8 +234,8 @@ function FicheProjet() {
       {v ? <Verdict v={v} /> : null}
 
       <div className={`grid gap-3 ${voitFinances ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        <div className="card-soft p-4">
-          <p className="stat-value">{Math.round(a.part * 100)} %</p>
+        <div className="card-soft @container p-4">
+          <p className="stat-value-carte">{Math.round(a.part * 100)} %</p>
           <p className="stat-label mt-1">
             {a.faites} / {a.total} tâche{a.total > 1 ? "s" : ""}
           </p>
@@ -243,8 +243,8 @@ function FicheProjet() {
             <div className={teinte.dot} style={{ width: `${a.part * 100}%`, height: "100%" }} />
           </div>
         </div>
-        <div className="card-soft p-4">
-          <p className="stat-value">{heures(a.minutesRestantes / 60)}</p>
+        <div className="card-soft @container p-4">
+          <p className="stat-value-carte">{heures(a.minutesRestantes / 60)}</p>
           <p className="stat-label mt-1">Reste à faire</p>
           {a.sansEstimation > 0 ? (
             <p className="mt-2 text-xs text-warning">
@@ -253,8 +253,8 @@ function FicheProjet() {
           ) : null}
         </div>
         {voitFinances && (
-          <div className="card-soft p-4">
-            <p className={`stat-value ${b.marge < 0 ? "text-destructive" : ""}`}>
+          <div className="card-soft @container p-4">
+            <p className={`stat-value-carte ${b.marge < 0 ? "text-destructive" : ""}`}>
               {formatMoney(b.marge)}
             </p>
             <p className="stat-label mt-1">Marge</p>

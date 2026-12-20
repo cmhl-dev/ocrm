@@ -105,19 +105,19 @@ function ProjetsPage() {
       />
 
       <div className={`grid gap-3 ${voitFinances ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        <div className="card-soft p-4">
-          <p className="stat-value">{formatHeures(totaux.heures)}</p>
+        <div className="card-soft @container p-4">
+          <p className="stat-value-carte">{formatHeures(totaux.heures)}</p>
           <p className="stat-label mt-1">Reste à faire</p>
         </div>
-        <div className="card-soft p-4">
-          <p className={`stat-value ${totaux.enRetard > 0 ? "text-destructive" : ""}`}>
+        <div className="card-soft @container p-4">
+          <p className={`stat-value-carte ${totaux.enRetard > 0 ? "text-destructive" : ""}`}>
             {totaux.enRetard}
           </p>
           <p className="stat-label mt-1">Projet{totaux.enRetard > 1 ? "s" : ""} en retard</p>
         </div>
         {voitFinances && (
-          <div className="card-soft p-4">
-            <p className="stat-value">{formatMoney(totaux.aEncaisser)}</p>
+          <div className="card-soft @container p-4">
+            <p className="stat-value-carte">{formatMoney(totaux.aEncaisser)}</p>
             <p className="stat-label mt-1">Reste à encaisser</p>
           </div>
         )}
