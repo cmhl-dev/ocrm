@@ -15,7 +15,7 @@ Un seul processus Node.js, un seul fichier SQLite : vos données restent chez vo
 [![Docker](https://img.shields.io/badge/docker-pr%C3%AAt-2496ed?logo=docker&logoColor=white)](#-déploiement-sur-un-serveur)
 [![MCP](https://img.shields.io/badge/agents%20IA-MCP-38a1f5)](#-agents-ia-mcp)
 
-[Démarrage rapide](#-démarrage-rapide) · [Fonctionnalités](#-fonctionnalités) ·
+[Vidéo](#-ocrm-en-30-secondes) · [Démarrage rapide](#-démarrage-rapide) · [Fonctionnalités](#-fonctionnalités) ·
 [Déploiement](#-déploiement-sur-un-serveur) · [Équipe](#-travailler-en-équipe) ·
 [Agents IA](#-agents-ia-mcp) · [Contribuer](CONTRIBUTING.md)
 
@@ -27,6 +27,18 @@ Un seul processus Node.js, un seul fichier SQLite : vos données restent chez vo
 </picture>
 
 <sub>Captures prises dans le mode démo, avec des données fictives.</sub>
+
+</div>
+
+## 🎬 OCRM en 30 secondes
+
+<div align="center">
+
+<a href="docs/video/ocrm-presentation.mp4?raw=true">
+  <img src="docs/video/apercu.webp" alt="Aperçu animé de la vidéo de présentation : tableau de bord, agenda, contacts, tâches, plan de charge et finances" width="880">
+</a>
+
+<sub>▶️ <a href="docs/video/ocrm-presentation.mp4?raw=true">Voir la vidéo complète</a> (27 s, avec le son, 4 Mo)</sub>
 
 </div>
 
